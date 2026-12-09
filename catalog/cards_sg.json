@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.09",
-  "revision": 2026120901,
+  "version": "2026.12.10",
+  "revision": 2026121001,
   "updated": "2026-11-01",
-  "checked": "2026-12-09",
+  "checked": "2026-12-10",
   "currency": "SGD",
   "note": "Estimates from public sources (MileLion, MainlyMiles, SingSaver, MoneySmart, YouTrip, issuer pages). Banks change terms often — always check the bank's T&Cs.",
   "changes": [
