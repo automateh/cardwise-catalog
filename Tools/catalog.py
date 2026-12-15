@@ -19,11 +19,16 @@ from datetime import datetime
 #   UPDATED   the day any card's terms last changed.
 #   CHANGES   newest first, one short plain-English line per change. The app shows these under "What's changed".
 SCHEMA_VERSION = 1
-VERSION = "2026.12.15"
-REVISION = 2026121501
-CHECKED = "2026-12-15"
-UPDATED = "2026-11-01"
+VERSION = "2026.12.16"
+REVISION = 2026121601
+CHECKED = "2026-12-16"
+UPDATED = "2026-12-16"
 CHANGES = [
+    {"date": "2026-12-16", "text": "KrisFlyer UOB: corrected dining, transport and online rate to 2.4 mpd (was 3), and the yearly SIA Group spend needed to S$1,000 (was S$800)."},
+    {"date": "2026-12-16", "text": "UOB One: corrected totals to 8.33–10% at Grab, Shopee, McDonald's and SimplyGo, and 6–8% on groceries. Minimum counts per statement month."},
+    {"date": "2026-12-16", "text": "UOB Absolute: added 2% on physical-card taps until 31 Jan 2027. Utilities and healthcare earn only 0.3%."},
+    {"date": "2026-12-16", "text": "Citi SMRT: minimum spend counts per statement month; added the 5% Malaysian ringgit offer (until 28 Feb 2027)."},
+    {"date": "2026-12-16", "text": "UOB PRVI Miles: noted 3 mpd on spend in Indonesian, Malaysian, Thai and Vietnamese currency."},
     {"date": "2026-11-01", "text": "OCBC 365: dining, groceries and land transport now 6%; single S$800 tier with S$160 cap; telco, utilities and streaming drop to 0.25%."},
     {"date": "2026-10-25", "text": "Trust Freedom (Bonus mode): 5% tier capped at S$30 a quarter (15% tier keeps the S$250 cap)."},
     {"date": "2026-10-20", "text": "UOB EVOL: overseas cashback promo extended to 31 Dec 2027."},
@@ -234,17 +239,18 @@ P.append(dict(
     annualFee="S$196.20 (first year waived)",
     rules=[
         dict(id="sia", label="Singapore Airlines, Scoot, KrisShop, Kris+ & Pelago", rate=3, merchants=SIA, currency="any"),
-        dict(id="everyday", label="Dining, delivery & transport (needs S$800/yr with SIA Group)", rate=3,
+        dict(id="everyday", label="Dining, delivery & transport (needs S$1,000/yr with SIA Group)", rate=2.4,
              categories=["dining", "foodDelivery", "publicTransport", "rideHailing"], currency="local",
-             note="Needs S$800 a year with SIA Group; bonus miles credit about 14 months later."),
-        dict(id="online", label="Online shopping & travel (needs S$800/yr with SIA Group)", rate=3,
+             note="Needs S$1,000 a year on Singapore Airlines, Scoot or KrisShop; bonus miles can take up to 14 months to credit."),
+        dict(id="online", label="Online shopping & travel (needs S$1,000/yr with SIA Group)", rate=2.4,
              categories=["onlineShopping", "shopping", "travelBooking"], channels=["online"], currency="local",
-             note="Needs S$800 a year with SIA Group; bonus miles credit about 14 months later."),
+             note="Needs S$1,000 a year on Singapore Airlines, Scoot or KrisShop; bonus miles can take up to 14 months to credit."),
     ],
     highlights=["3 mpd uncapped on Singapore Airlines, Scoot, KrisShop, Kris+ and Pelago",
-                "3 mpd on dining, delivery, transport and online shopping once you spend S$800 a year with SIA Group",
+                "2.4 mpd on dining, delivery, transport and online shopping once you spend S$1,000 a year on Singapore Airlines, Scoot or KrisShop",
                 "1.2 mpd on everything else, no cap"],
-    warnings=["Miles go straight to KrisFlyer — they expire after 3 years"],
+    warnings=["Miles go straight to KrisFlyer — they expire after 3 years",
+              "Kris+ and Pelago spend doesn't count towards the S$1,000"],
 ))
 
 # ───────────────────────── Miles: general spending ─────────────────────────
@@ -253,6 +259,7 @@ P.append(dict(
     rewardType="miles", baseRate=1.4, foreignBaseRate=2.4, fxFeePercent=3.25, colorHex="#4A4A4A",
     annualFee="S$261.60",
     highlights=["1.4 mpd locally and 2.4 mpd overseas, no cap — good for big purchases",
+                "3 mpd on spend in Indonesian, Malaysian, Thai and Vietnamese currency",
                 "SimplyGo with Apple Pay earns 1.4 mpd"],
 ))
 P.append(dict(
@@ -299,7 +306,7 @@ P.append(dict(
     id="uob-one", name="UOB One Card", issuer="UOB", network="Visa",
     rewardType="cashback", baseRate=0, foreignBaseRate=0, fxFeePercent=3.25, colorHex="#1C3F94",
     annualFee="S$196.20 (first year waived)",
-    minSpend=dict(amount=600, period="calendarMonth"),
+    minSpend=dict(amount=600, period="statementMonth"),
     rules=[
         dict(id="base-2000", label="3.33% on all spend (S$2,000/month tier)", rate=3.33, currency="any", excludeCategories=["walletTopUp"],
              tierGroup="one-base", minSpend=2000, cap=cap("reward", 200, "calendarQuarter", "uob-one-base")),
@@ -309,19 +316,19 @@ P.append(dict(
              tierGroup="one-base", minSpend=600, cap=cap("reward", 60, "calendarQuarter", "uob-one-base")),
         dict(id="merchants-2000", label="Grab, Shopee & McDonald's (S$2,000 tier)", rate=10, merchants=ONE_MERCHANTS, currency="local",
              tierGroup="one-merchants", minSpend=2000, cap=ONE_BONUS),
-        dict(id="merchants-600", label="Grab, Shopee & McDonald's", rate=5, merchants=ONE_MERCHANTS, currency="local",
+        dict(id="merchants-600", label="Grab, Shopee & McDonald's", rate=8.33, merchants=ONE_MERCHANTS, currency="local",
              tierGroup="one-merchants", minSpend=600, cap=ONE_BONUS),
         dict(id="simplygo-2000", label="SimplyGo (S$2,000 tier)", rate=10, categories=["publicTransport"], currency="local",
              tierGroup="one-simplygo", minSpend=2000, cap=ONE_BONUS),
-        dict(id="simplygo-600", label="SimplyGo", rate=5, categories=["publicTransport"], currency="local",
+        dict(id="simplygo-600", label="SimplyGo", rate=8.33, categories=["publicTransport"], currency="local",
              tierGroup="one-simplygo", minSpend=600, cap=ONE_BONUS),
-        dict(id="groceries-2000", label="Groceries (S$2,000 tier)", rate=10, categories=["groceries"], currency="local",
+        dict(id="groceries-2000", label="Groceries (S$2,000 tier)", rate=8, categories=["groceries"], currency="local",
              tierGroup="one-groceries", minSpend=2000, cap=ONE_BONUS),
-        dict(id="groceries-1000", label="Groceries (S$1,000 tier)", rate=5, categories=["groceries"], currency="local",
+        dict(id="groceries-1000", label="Groceries (S$1,000 tier)", rate=6, categories=["groceries"], currency="local",
              tierGroup="one-groceries", minSpend=1000, cap=ONE_BONUS),
     ],
-    highlights=["S$60 / S$100 / S$200 per quarter for spending S$600 / S$1,000 / S$2,000 every month (min 10 purchases a month)",
-                "5–10% on Grab, Shopee, McDonald's and SimplyGo; groceries join at higher tiers"],
+    highlights=["S$60 / S$100 / S$200 per quarter for spending S$600 / S$1,000 / S$2,000 every statement month (min 10 purchases a month)",
+                "8.33–10% in total on Grab, Shopee, McDonald's and SimplyGo; 6–8% on groceries from the S$1,000 tier"],
     warnings=["Miss the minimum in any month and you get nothing for that quarter",
               "GrabPay and ShopeePay top-ups are excluded"],
 ))
@@ -443,13 +450,14 @@ P.append(dict(
     id="citi-smrt", name="Citi SMRT Card", issuer="Citi", network="Mastercard",
     rewardType="cashback", baseRate=0.3, foreignBaseRate=0.3, fxFeePercent=3.25, colorHex="#CC2229",
     annualFee="S$196.20 (first year waived)",
-    minSpend=dict(amount=500, period="calendarMonth"),
+    minSpend=dict(amount=500, period="statementMonth"),
     rules=[
         dict(id="everyday", label="SimplyGo, groceries, taxis & ride-hailing", rate=5,
              categories=["publicTransport", "groceries", "rideHailing"], currency="local", cap=SMRT_POOL),
         dict(id="online", label="Online spend", rate=5, channels=["online"], currency="local", excludeCategories=NO_BONUS, cap=SMRT_POOL),
     ],
-    highlights=["5% (as SMRT$) on SimplyGo, groceries, taxis/ride-hailing and online spend with S$500 a month",
+    highlights=["5% (as SMRT$) on SimplyGo, groceries, taxis/ride-hailing and online spend with S$500 a statement month",
+                "5% on Malaysian ringgit spend too, until 28 Feb 2027 (the 3.25% FX fee still applies)",
                 "Capped at S$600 a year"],
 ))
 
@@ -458,8 +466,13 @@ P.append(dict(
     id="uob-absolute", name="UOB Absolute Cashback", issuer="UOB", network="AMEX",
     rewardType="cashback", baseRate=1.7, foreignBaseRate=1.7, fxFeePercent=3.25, colorHex="#B87333",
     annualFee="S$196.20 (first year waived)",
-    highlights=["1.7% on almost everything — no minimum, no cap", "Earns even on insurance and utilities"],
-    warnings=["It's an AMEX — not every merchant accepts it", "GrabPay top-ups earn only 0.3%"],
+    rules=[dict(id="contactless-promo", label="Tap the physical card (promo)", rate=2, channels=["cardTap"], currency="any",
+                excludeCategories=["health"] + NO_BONUS, validUntil="2027-01-31",
+                note="Physical card only — Apple Pay taps don't count.")],
+    highlights=["1.7% on almost everything — no minimum, no cap",
+                "2% when you tap the physical card, until 31 Jan 2027"],
+    warnings=["It's an AMEX — not every merchant accepts it",
+              "Utilities, healthcare, pharmacies, education, government, charities and GrabPay top-ups earn only 0.3%"],
 ))
 P.append(dict(
     id="citi-cashback-plus", name="Citi Cash Back+", issuer="Citi", network="Mastercard",

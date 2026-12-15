@@ -1,12 +1,32 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.15",
-  "revision": 2026121501,
-  "updated": "2026-11-01",
-  "checked": "2026-12-15",
+  "version": "2026.12.16",
+  "revision": 2026121601,
+  "updated": "2026-12-16",
+  "checked": "2026-12-16",
   "currency": "SGD",
   "note": "Estimates from public sources (MileLion, MainlyMiles, SingSaver, MoneySmart, YouTrip, issuer pages). Banks change terms often — always check the bank's T&Cs.",
   "changes": [
+    {
+      "date": "2026-12-16",
+      "text": "KrisFlyer UOB: corrected dining, transport and online rate to 2.4 mpd (was 3), and the yearly SIA Group spend needed to S$1,000 (was S$800)."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "UOB One: corrected totals to 8.33–10% at Grab, Shopee, McDonald's and SimplyGo, and 6–8% on groceries. Minimum counts per statement month."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "UOB Absolute: added 2% on physical-card taps until 31 Jan 2027. Utilities and healthcare earn only 0.3%."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Citi SMRT: minimum spend counts per statement month; added the 5% Malaysian ringgit offer (until 28 Feb 2027)."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "UOB PRVI Miles: noted 3 mpd on spend in Indonesian, Malaysian, Thai and Vietnamese currency."
+    },
     {
       "date": "2026-11-01",
       "text": "OCBC 365: dining, groceries and land transport now 6%; single S$800 tier with S$160 cap; telco, utilities and streaming drop to 0.25%."
@@ -825,8 +845,8 @@
         },
         {
           "id": "everyday",
-          "label": "Dining, delivery & transport (needs S$800/yr with SIA Group)",
-          "rate": 3,
+          "label": "Dining, delivery & transport (needs S$1,000/yr with SIA Group)",
+          "rate": 2.4,
           "categories": [
             "dining",
             "foodDelivery",
@@ -834,12 +854,12 @@
             "rideHailing"
           ],
           "currency": "local",
-          "note": "Needs S$800 a year with SIA Group; bonus miles credit about 14 months later."
+          "note": "Needs S$1,000 a year on Singapore Airlines, Scoot or KrisShop; bonus miles can take up to 14 months to credit."
         },
         {
           "id": "online",
-          "label": "Online shopping & travel (needs S$800/yr with SIA Group)",
-          "rate": 3,
+          "label": "Online shopping & travel (needs S$1,000/yr with SIA Group)",
+          "rate": 2.4,
           "categories": [
             "onlineShopping",
             "shopping",
@@ -849,16 +869,17 @@
             "online"
           ],
           "currency": "local",
-          "note": "Needs S$800 a year with SIA Group; bonus miles credit about 14 months later."
+          "note": "Needs S$1,000 a year on Singapore Airlines, Scoot or KrisShop; bonus miles can take up to 14 months to credit."
         }
       ],
       "highlights": [
         "3 mpd uncapped on Singapore Airlines, Scoot, KrisShop, Kris+ and Pelago",
-        "3 mpd on dining, delivery, transport and online shopping once you spend S$800 a year with SIA Group",
+        "2.4 mpd on dining, delivery, transport and online shopping once you spend S$1,000 a year on Singapore Airlines, Scoot or KrisShop",
         "1.2 mpd on everything else, no cap"
       ],
       "warnings": [
-        "Miles go straight to KrisFlyer — they expire after 3 years"
+        "Miles go straight to KrisFlyer — they expire after 3 years",
+        "Kris+ and Pelago spend doesn't count towards the S$1,000"
       ]
     },
     {
@@ -874,6 +895,7 @@
       "annualFee": "S$261.60",
       "highlights": [
         "1.4 mpd locally and 2.4 mpd overseas, no cap — good for big purchases",
+        "3 mpd on spend in Indonesian, Malaysian, Thai and Vietnamese currency",
         "SimplyGo with Apple Pay earns 1.4 mpd"
       ]
     },
@@ -997,7 +1019,7 @@
       "annualFee": "S$196.20 (first year waived)",
       "minSpend": {
         "amount": 600,
-        "period": "calendarMonth"
+        "period": "statementMonth"
       },
       "rules": [
         {
@@ -1073,7 +1095,7 @@
         {
           "id": "merchants-600",
           "label": "Grab, Shopee & McDonald's",
-          "rate": 5,
+          "rate": 8.33,
           "merchants": [
             "grab",
             "shopee",
@@ -1109,7 +1131,7 @@
         {
           "id": "simplygo-600",
           "label": "SimplyGo",
-          "rate": 5,
+          "rate": 8.33,
           "categories": [
             "publicTransport"
           ],
@@ -1126,7 +1148,7 @@
         {
           "id": "groceries-2000",
           "label": "Groceries (S$2,000 tier)",
-          "rate": 10,
+          "rate": 8,
           "categories": [
             "groceries"
           ],
@@ -1143,7 +1165,7 @@
         {
           "id": "groceries-1000",
           "label": "Groceries (S$1,000 tier)",
-          "rate": 5,
+          "rate": 6,
           "categories": [
             "groceries"
           ],
@@ -1159,8 +1181,8 @@
         }
       ],
       "highlights": [
-        "S$60 / S$100 / S$200 per quarter for spending S$600 / S$1,000 / S$2,000 every month (min 10 purchases a month)",
-        "5–10% on Grab, Shopee, McDonald's and SimplyGo; groceries join at higher tiers"
+        "S$60 / S$100 / S$200 per quarter for spending S$600 / S$1,000 / S$2,000 every statement month (min 10 purchases a month)",
+        "8.33–10% in total on Grab, Shopee, McDonald's and SimplyGo; 6–8% on groceries from the S$1,000 tier"
       ],
       "warnings": [
         "Miss the minimum in any month and you get nothing for that quarter",
@@ -1656,7 +1678,7 @@
       "annualFee": "S$196.20 (first year waived)",
       "minSpend": {
         "amount": 500,
-        "period": "calendarMonth"
+        "period": "statementMonth"
       },
       "rules": [
         {
@@ -1697,7 +1719,8 @@
         }
       ],
       "highlights": [
-        "5% (as SMRT$) on SimplyGo, groceries, taxis/ride-hailing and online spend with S$500 a month",
+        "5% (as SMRT$) on SimplyGo, groceries, taxis/ride-hailing and online spend with S$500 a statement month",
+        "5% on Malaysian ringgit spend too, until 28 Feb 2027 (the 3.25% FX fee still applies)",
         "Capped at S$600 a year"
       ]
     },
@@ -1712,13 +1735,31 @@
       "fxFeePercent": 3.25,
       "colorHex": "#B87333",
       "annualFee": "S$196.20 (first year waived)",
+      "rules": [
+        {
+          "id": "contactless-promo",
+          "label": "Tap the physical card (promo)",
+          "rate": 2,
+          "channels": [
+            "cardTap"
+          ],
+          "currency": "any",
+          "excludeCategories": [
+            "health",
+            "bills",
+            "walletTopUp"
+          ],
+          "validUntil": "2027-01-31",
+          "note": "Physical card only — Apple Pay taps don't count."
+        }
+      ],
       "highlights": [
         "1.7% on almost everything — no minimum, no cap",
-        "Earns even on insurance and utilities"
+        "2% when you tap the physical card, until 31 Jan 2027"
       ],
       "warnings": [
         "It's an AMEX — not every merchant accepts it",
-        "GrabPay top-ups earn only 0.3%"
+        "Utilities, healthcare, pharmacies, education, government, charities and GrabPay top-ups earn only 0.3%"
       ]
     },
     {
