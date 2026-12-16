@@ -1,12 +1,24 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.16",
-  "revision": 2026121601,
-  "updated": "2026-12-16",
-  "checked": "2026-12-16",
+  "version": "2026.12.17",
+  "revision": 2026121701,
+  "updated": "2026-12-17",
+  "checked": "2026-12-17",
   "currency": "SGD",
   "note": "Estimates from public sources (MileLion, MainlyMiles, SingSaver, MoneySmart, YouTrip, issuer pages). Banks change terms often — always check the bank's T&Cs.",
   "changes": [
+    {
+      "date": "2026-12-17",
+      "text": "Citi Rewards: noted Amaze's 1% fee (at least S$0.50) on Singapore-dollar spend."
+    },
+    {
+      "date": "2026-12-17",
+      "text": "Maybank Family & Friends: corrected to 6% with S$800 a month (S$20 cap per category) or 8% with S$1,600 (S$30 cap). Groceries stay at 6%."
+    },
+    {
+      "date": "2026-12-17",
+      "text": "Maybank Family & Friends: updated categories. Automotive (petrol) replaces Pharmacy, Commute no longer covers petrol, and the base rate is 0.22%."
+    },
     {
       "date": "2026-12-16",
       "text": "KrisFlyer UOB: corrected dining, transport and online rate to 2.4 mpd (was 3), and the yearly SIA Group spend needed to S$1,000 (was S$800)."
@@ -64,7 +76,7 @@
         {
           "id": "amaze",
           "title": "I pay through Instarem Amaze",
-          "detail": "Amaze turns in-store and overseas taps into online spend, so they earn 4 mpd (about 2% FX fee on foreign currency)."
+          "detail": "Amaze turns in-store and overseas taps into online spend, so they earn 4 mpd (about 2% FX fee on foreign currency; 1% fee, at least S$0.50, on SGD spend)."
         }
       ],
       "rules": [
@@ -132,7 +144,8 @@
             "amount": 1000,
             "period": "statementMonth",
             "pool": "citi-rewards-4mpd"
-          }
+          },
+          "note": "Amaze charges 1% on SGD spend (at least S$0.50)."
         },
         {
           "id": "amaze-fcy",
@@ -1455,10 +1468,11 @@
       "issuer": "Maybank",
       "network": "Mastercard",
       "rewardType": "cashback",
-      "baseRate": 0.3,
-      "foreignBaseRate": 0.3,
+      "baseRate": 0.22,
+      "foreignBaseRate": 0.22,
       "fxFeePercent": 3.25,
       "colorHex": "#F5B400",
+      "annualFee": "S$196.20 (first 3 years waived)",
       "minSpend": {
         "amount": 800,
         "period": "calendarMonth"
@@ -1484,30 +1498,29 @@
           },
           {
             "id": "transport",
-            "title": "Transport (SimplyGo, rides, petrol)",
+            "title": "Commute (bus, MRT, taxis & rides)",
             "categories": [
               "publicTransport",
-              "rideHailing",
-              "petrol"
+              "rideHailing"
             ]
           },
           {
             "id": "telco",
-            "title": "Data, telco & online TV",
+            "title": "Telco & streaming",
             "categories": [
               "subscriptions"
             ]
           },
           {
             "id": "retail",
-            "title": "Retail & pets",
+            "title": "Kids & pets",
             "categories": [
               "shopping"
             ]
           },
           {
             "id": "fashion",
-            "title": "Online fashion",
+            "title": "Online shopping (fashion)",
             "categories": [
               "onlineShopping"
             ]
@@ -1521,36 +1534,163 @@
           },
           {
             "id": "pharmacy",
-            "title": "Pharmacy & wellness",
+            "title": "Automotive (petrol & EV charging)",
             "categories": [
-              "health"
+              "petrol"
             ]
           }
         ]
       },
       "rules": [
         {
-          "id": "chosen",
-          "label": "Your chosen categories",
+          "id": "chosen-1600",
+          "label": "Your chosen categories (S$1,600 tier)",
           "rate": 8,
           "chosenOnly": true,
           "currency": "local",
+          "excludeCategories": [
+            "groceries",
+            "shopping"
+          ],
           "capPerChoice": true,
+          "tierGroup": "mff-chosen",
+          "minSpend": 1600,
           "cap": {
             "kind": "reward",
-            "amount": 25,
+            "amount": 30,
+            "period": "calendarMonth",
+            "pool": "mff"
+          }
+        },
+        {
+          "id": "chosen",
+          "label": "Your chosen categories",
+          "rate": 6,
+          "chosenOnly": true,
+          "currency": "local",
+          "excludeCategories": [
+            "groceries",
+            "shopping"
+          ],
+          "capPerChoice": true,
+          "tierGroup": "mff-chosen",
+          "minSpend": 800,
+          "cap": {
+            "kind": "reward",
+            "amount": 20,
+            "period": "calendarMonth",
+            "pool": "mff"
+          }
+        },
+        {
+          "id": "kids-pets-1600",
+          "label": "Kids & pets stores (S$1,600 tier)",
+          "rate": 8,
+          "chosenOnly": true,
+          "currency": "local",
+          "categories": [
+            "shopping"
+          ],
+          "merchants": [
+            "popular",
+            "toys r us",
+            "toys 'r' us",
+            "toys “r” us",
+            "toysrus",
+            "mothercare",
+            "kiddy palace",
+            "yamaha music",
+            "pet lovers"
+          ],
+          "capPerChoice": true,
+          "tierGroup": "mff-kids-pets",
+          "minSpend": 1600,
+          "cap": {
+            "kind": "reward",
+            "amount": 30,
+            "period": "calendarMonth",
+            "pool": "mff"
+          }
+        },
+        {
+          "id": "kids-pets",
+          "label": "Kids & pets stores",
+          "rate": 6,
+          "chosenOnly": true,
+          "currency": "local",
+          "categories": [
+            "shopping"
+          ],
+          "merchants": [
+            "popular",
+            "toys r us",
+            "toys 'r' us",
+            "toys “r” us",
+            "toysrus",
+            "mothercare",
+            "kiddy palace",
+            "yamaha music",
+            "pet lovers"
+          ],
+          "capPerChoice": true,
+          "tierGroup": "mff-kids-pets",
+          "minSpend": 800,
+          "cap": {
+            "kind": "reward",
+            "amount": 20,
+            "period": "calendarMonth",
+            "pool": "mff"
+          }
+        },
+        {
+          "id": "groceries-1600",
+          "label": "Groceries (S$1,600 tier, higher cap)",
+          "rate": 6,
+          "chosenOnly": true,
+          "currency": "local",
+          "categories": [
+            "groceries"
+          ],
+          "capPerChoice": true,
+          "tierGroup": "mff-groceries",
+          "minSpend": 1600,
+          "cap": {
+            "kind": "reward",
+            "amount": 30,
+            "period": "calendarMonth",
+            "pool": "mff"
+          }
+        },
+        {
+          "id": "groceries",
+          "label": "Groceries",
+          "rate": 6,
+          "chosenOnly": true,
+          "currency": "local",
+          "categories": [
+            "groceries"
+          ],
+          "capPerChoice": true,
+          "tierGroup": "mff-groceries",
+          "minSpend": 800,
+          "cap": {
+            "kind": "reward",
+            "amount": 20,
             "period": "calendarMonth",
             "pool": "mff"
           }
         }
       ],
       "highlights": [
-        "8% on five categories you choose — S$25 cap each (S$125 total) with S$800 a month",
-        "SimplyGo works when the card is in Apple Wallet",
-        "The one major card that can still earn on GrabPay top-ups without Grab's 1% fee (with the right category)"
+        "6% on five categories you choose with S$800 a month (S$20 cap each), or 8% with S$1,600 (S$30 cap each)",
+        "Groceries earn 6% at both levels",
+        "The same 6% or 8% on Malaysian ringgit and Indonesian rupiah spend (the 3.25% FX fee still applies)"
       ],
       "warnings": [
-        "'Online fashion' covers fashion merchants only, not all of Shopee or Lazada"
+        "Bus and MRT taps earn cashback under Commute, but SimplyGo and other prepaid top-ups don't",
+        "Kids & pets covers pet shops, vets and named stores such as POPULAR, Toys R Us, Mothercare and Kiddy Palace",
+        "Online shopping is aimed at fashion merchants, so Shopee and Lazada may not count",
+        "Pharmacies no longer have a bonus category"
       ]
     },
     {

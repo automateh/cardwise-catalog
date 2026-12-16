@@ -19,11 +19,14 @@ from datetime import datetime
 #   UPDATED   the day any card's terms last changed.
 #   CHANGES   newest first, one short plain-English line per change. The app shows these under "What's changed".
 SCHEMA_VERSION = 1
-VERSION = "2026.12.16"
-REVISION = 2026121601
-CHECKED = "2026-12-16"
-UPDATED = "2026-12-16"
+VERSION = "2026.12.17"
+REVISION = 2026121701
+CHECKED = "2026-12-17"
+UPDATED = "2026-12-17"
 CHANGES = [
+    {"date": "2026-12-17", "text": "Citi Rewards: noted Amaze's 1% fee (at least S$0.50) on Singapore-dollar spend."},
+    {"date": "2026-12-17", "text": "Maybank Family & Friends: corrected to 6% with S$800 a month (S$20 cap per category) or 8% with S$1,600 (S$30 cap). Groceries stay at 6%."},
+    {"date": "2026-12-17", "text": "Maybank Family & Friends: updated categories. Automotive (petrol) replaces Pharmacy, Commute no longer covers petrol, and the base rate is 0.22%."},
     {"date": "2026-12-16", "text": "KrisFlyer UOB: corrected dining, transport and online rate to 2.4 mpd (was 3), and the yearly SIA Group spend needed to S$1,000 (was S$800)."},
     {"date": "2026-12-16", "text": "UOB One: corrected totals to 8.33–10% at Grab, Shopee, McDonald's and SimplyGo, and 6–8% on groceries. Minimum counts per statement month."},
     {"date": "2026-12-16", "text": "UOB Absolute: added 2% on physical-card taps until 31 Jan 2027. Utilities and healthcare earn only 0.3%."},
@@ -61,7 +64,7 @@ P.append(dict(
     rewardType="miles", baseRate=0.4, foreignBaseRate=0.4, fxFeePercent=3.25, colorHex="#1F5FA8",
     annualFee="S$196.20 (first year waived)",
     toggles=[dict(id="amaze", title="I pay through Instarem Amaze",
-                  detail="Amaze turns in-store and overseas taps into online spend, so they earn 4 mpd (about 2% FX fee on foreign currency).")],
+                  detail="Amaze turns in-store and overseas taps into online spend, so they earn 4 mpd (about 2% FX fee on foreign currency; 1% fee, at least S$0.50, on SGD spend).")],
     rules=[
         dict(id="online", label="Online & in-app (not travel)", rate=4, channels=["online"], currency="any",
              excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS, cap=CITI_POOL,
@@ -69,7 +72,8 @@ P.append(dict(
         dict(id="shopping", label="Clothes, shoes, bags & department stores", rate=4, categories=["shopping"],
              channels=["applePay", "cardTap"], currency="local", cap=CITI_POOL),
         dict(id="amaze-local", label="In-store through Amaze", rate=4, channels=["applePay", "cardTap"], currency="local",
-             requiresToggle="amaze", excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS, cap=CITI_POOL),
+             requiresToggle="amaze", excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS, cap=CITI_POOL,
+             note="Amaze charges 1% on SGD spend (at least S$0.50)."),
         dict(id="amaze-fcy", label="Overseas through Amaze", rate=4, channels=["applePay", "cardTap"], currency="foreign",
              requiresToggle="amaze", fxFeeOverride=2.0, excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS,
              cap=CITI_POOL),
@@ -390,27 +394,48 @@ P.append(dict(
                 "Needs S$800 a month; S$25 cap per category"],
 ))
 
+# Option ids stay as first published because saved cards point to them. Maybank swapped Pharmacy for Automotive on
+# 1 Jan 2026, so "pharmacy" now holds Automotive.
 MFF_OPTIONS = [
     dict(id="groceries", title="Groceries", categories=["groceries"]),
     dict(id="dining", title="Dining & food delivery", categories=["dining", "foodDelivery"]),
-    dict(id="transport", title="Transport (SimplyGo, rides, petrol)", categories=["publicTransport", "rideHailing", "petrol"]),
-    dict(id="telco", title="Data, telco & online TV", categories=["subscriptions"]),
-    dict(id="retail", title="Retail & pets", categories=["shopping"]),
-    dict(id="fashion", title="Online fashion", categories=["onlineShopping"]),
+    dict(id="transport", title="Commute (bus, MRT, taxis & rides)", categories=["publicTransport", "rideHailing"]),
+    dict(id="telco", title="Telco & streaming", categories=["subscriptions"]),
+    dict(id="retail", title="Kids & pets", categories=["shopping"]),
+    dict(id="fashion", title="Online shopping (fashion)", categories=["onlineShopping"]),
     dict(id="entertainment", title="Entertainment", categories=["entertainment"]),
-    dict(id="pharmacy", title="Pharmacy & wellness", categories=["health"]),
+    dict(id="pharmacy", title="Automotive (petrol & EV charging)", categories=["petrol"]),
 ]
+MFF_KIDS_PETS = ["popular", "toys r us", "toys 'r' us", "toys \u201cr\u201d us", "toysrus", "mothercare", "kiddy palace", "yamaha music", "pet lovers"]
+MFF_CAP_6 = cap("reward", 20, "calendarMonth", "mff")
+MFF_CAP_8 = cap("reward", 30, "calendarMonth", "mff")
 P.append(dict(
     id="maybank-family-friends", name="Maybank Family & Friends", issuer="Maybank", network="Mastercard",
-    rewardType="cashback", baseRate=0.3, foreignBaseRate=0.3, fxFeePercent=3.25, colorHex="#F5B400",
+    rewardType="cashback", baseRate=0.22, foreignBaseRate=0.22, fxFeePercent=3.25, colorHex="#F5B400",
+    annualFee="S$196.20 (first 3 years waived)",
     minSpend=dict(amount=800, period="calendarMonth"),
     choice=dict(title="Your 5 cashback categories", pick=5, options=MFF_OPTIONS),
-    rules=[dict(id="chosen", label="Your chosen categories", rate=8, chosenOnly=True, currency="local", capPerChoice=True,
-                cap=cap("reward", 25, "calendarMonth", "mff"))],
-    highlights=["8% on five categories you choose — S$25 cap each (S$125 total) with S$800 a month",
-                "SimplyGo works when the card is in Apple Wallet",
-                "The one major card that can still earn on GrabPay top-ups without Grab's 1% fee (with the right category)"],
-    warnings=["'Online fashion' covers fashion merchants only, not all of Shopee or Lazada"],
+    rules=[
+        dict(id="chosen-1600", label="Your chosen categories (S$1,600 tier)", rate=8, chosenOnly=True, currency="local",
+             excludeCategories=["groceries", "shopping"], capPerChoice=True, tierGroup="mff-chosen", minSpend=1600, cap=MFF_CAP_8),
+        dict(id="chosen", label="Your chosen categories", rate=6, chosenOnly=True, currency="local",
+             excludeCategories=["groceries", "shopping"], capPerChoice=True, tierGroup="mff-chosen", minSpend=800, cap=MFF_CAP_6),
+        dict(id="kids-pets-1600", label="Kids & pets stores (S$1,600 tier)", rate=8, chosenOnly=True, currency="local",
+             categories=["shopping"], merchants=MFF_KIDS_PETS, capPerChoice=True, tierGroup="mff-kids-pets", minSpend=1600, cap=MFF_CAP_8),
+        dict(id="kids-pets", label="Kids & pets stores", rate=6, chosenOnly=True, currency="local",
+             categories=["shopping"], merchants=MFF_KIDS_PETS, capPerChoice=True, tierGroup="mff-kids-pets", minSpend=800, cap=MFF_CAP_6),
+        dict(id="groceries-1600", label="Groceries (S$1,600 tier, higher cap)", rate=6, chosenOnly=True, currency="local",
+             categories=["groceries"], capPerChoice=True, tierGroup="mff-groceries", minSpend=1600, cap=MFF_CAP_8),
+        dict(id="groceries", label="Groceries", rate=6, chosenOnly=True, currency="local",
+             categories=["groceries"], capPerChoice=True, tierGroup="mff-groceries", minSpend=800, cap=MFF_CAP_6),
+    ],
+    highlights=["6% on five categories you choose with S$800 a month (S$20 cap each), or 8% with S$1,600 (S$30 cap each)",
+                "Groceries earn 6% at both levels",
+                "The same 6% or 8% on Malaysian ringgit and Indonesian rupiah spend (the 3.25% FX fee still applies)"],
+    warnings=["Bus and MRT taps earn cashback under Commute, but SimplyGo and other prepaid top-ups don't",
+              "Kids & pets covers pet shops, vets and named stores such as POPULAR, Toys R Us, Mothercare and Kiddy Palace",
+              "Online shopping is aimed at fashion merchants, so Shopee and Lazada may not count",
+              "Pharmacies no longer have a bonus category"],
 ))
 
 P.append(dict(
