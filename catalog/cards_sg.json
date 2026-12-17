@@ -1,12 +1,24 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.17",
-  "revision": 2026121701,
-  "updated": "2026-12-17",
-  "checked": "2026-12-17",
+  "version": "2026.12.18",
+  "revision": 2026121801,
+  "updated": "2026-12-18",
+  "checked": "2026-12-18",
   "currency": "SGD",
   "note": "Estimates from public sources (MileLion, MainlyMiles, SingSaver, MoneySmart, YouTrip, issuer pages). Banks change terms often — always check the bank's T&Cs.",
   "changes": [
+    {
+      "date": "2026-12-18",
+      "text": "Citi Rewards: Instarem Amaze has been suspended since 4 Dec 2026 with no restart date, so the Amaze 4 mpd option is switched off for now."
+    },
+    {
+      "date": "2026-12-18",
+      "text": "HSBC Live+: the 8% rate for your first two quarters is only for new HSBC cardholders with cards issued by 31 Dec 2026."
+    },
+    {
+      "date": "2026-12-18",
+      "text": "OCBC Rewards: noted that spend at 6 mpd also uses up the S$1,110 monthly cap for 4 mpd."
+    },
     {
       "date": "2026-12-17",
       "text": "Citi Rewards: noted Amaze's 1% fee (at least S$0.50) on Singapore-dollar spend."
@@ -76,7 +88,7 @@
         {
           "id": "amaze",
           "title": "I pay through Instarem Amaze",
-          "detail": "Amaze turns in-store and overseas taps into online spend, so they earn 4 mpd (about 2% FX fee on foreign currency; 1% fee, at least S$0.50, on SGD spend)."
+          "detail": "Suspended by Instarem since 4 Dec 2026, so this adds no bonus for now. Normally Amaze turns in-store and overseas taps into online spend, which earns 4 mpd."
         }
       ],
       "rules": [
@@ -132,6 +144,7 @@
           ],
           "currency": "local",
           "requiresToggle": "amaze",
+          "validUntil": "2026-12-03",
           "excludeCategories": [
             "flights",
             "hotels",
@@ -157,6 +170,7 @@
           ],
           "currency": "foreign",
           "requiresToggle": "amaze",
+          "validUntil": "2026-12-03",
           "fxFeeOverride": 2.0,
           "excludeCategories": [
             "flights",
@@ -179,6 +193,7 @@
         "Points last up to 5 years with 11 airline & hotel partners"
       ],
       "warnings": [
+        "Instarem Amaze has been suspended since 4 Dec 2026, with no restart date — pay with the Citi card directly",
         "Airlines, hotels and travel agencies earn 0.4 mpd",
         "Citi Rewards Visa was retired on 15 Oct 2026 — the Mastercard version continues"
       ]
@@ -709,6 +724,7 @@
         "4 mpd on selected shopping (S$1,110 cap)"
       ],
       "warnings": [
+        "Spend at 6 mpd also uses up the S$1,110 cap for 4 mpd",
         "Everything else earns just 0.4 mpd"
       ]
     },
@@ -1744,7 +1760,8 @@
         }
       ],
       "highlights": [
-        "5% on dining, shopping and entertainment (8% in your first two quarters), 5% on petrol",
+        "5% on dining, shopping and entertainment, 5% on petrol",
+        "New to HSBC: 8% on dining, shopping and entertainment in your first two quarters, for cards issued by 31 Dec 2026",
         "Needs S$600 a month; S$250 cap per calendar quarter"
       ],
       "warnings": [

@@ -19,11 +19,14 @@ from datetime import datetime
 #   UPDATED   the day any card's terms last changed.
 #   CHANGES   newest first, one short plain-English line per change. The app shows these under "What's changed".
 SCHEMA_VERSION = 1
-VERSION = "2026.12.17"
-REVISION = 2026121701
-CHECKED = "2026-12-17"
-UPDATED = "2026-12-17"
+VERSION = "2026.12.18"
+REVISION = 2026121801
+CHECKED = "2026-12-18"
+UPDATED = "2026-12-18"
 CHANGES = [
+    {"date": "2026-12-18", "text": "Citi Rewards: Instarem Amaze has been suspended since 4 Dec 2026 with no restart date, so the Amaze 4 mpd option is switched off for now."},
+    {"date": "2026-12-18", "text": "HSBC Live+: the 8% rate for your first two quarters is only for new HSBC cardholders with cards issued by 31 Dec 2026."},
+    {"date": "2026-12-18", "text": "OCBC Rewards: noted that spend at 6 mpd also uses up the S$1,110 monthly cap for 4 mpd."},
     {"date": "2026-12-17", "text": "Citi Rewards: noted Amaze's 1% fee (at least S$0.50) on Singapore-dollar spend."},
     {"date": "2026-12-17", "text": "Maybank Family & Friends: corrected to 6% with S$800 a month (S$20 cap per category) or 8% with S$1,600 (S$30 cap). Groceries stay at 6%."},
     {"date": "2026-12-17", "text": "Maybank Family & Friends: updated categories. Automotive (petrol) replaces Pharmacy, Commute no longer covers petrol, and the base rate is 0.22%."},
@@ -64,7 +67,9 @@ P.append(dict(
     rewardType="miles", baseRate=0.4, foreignBaseRate=0.4, fxFeePercent=3.25, colorHex="#1F5FA8",
     annualFee="S$196.20 (first year waived)",
     toggles=[dict(id="amaze", title="I pay through Instarem Amaze",
-                  detail="Amaze turns in-store and overseas taps into online spend, so they earn 4 mpd (about 2% FX fee on foreign currency; 1% fee, at least S$0.50, on SGD spend).")],
+                  detail="Suspended by Instarem since 4 Dec 2026, so this adds no bonus for now. Normally Amaze turns in-store and overseas taps into online spend, which earns 4 mpd.")],
+    # Amaze is suspended: validUntil is the last day it worked. If Instarem restores it, remove validUntil from both
+    # amaze rules and undo the toggle detail and the warning below.
     rules=[
         dict(id="online", label="Online & in-app (not travel)", rate=4, channels=["online"], currency="any",
              excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS, cap=CITI_POOL,
@@ -72,16 +77,17 @@ P.append(dict(
         dict(id="shopping", label="Clothes, shoes, bags & department stores", rate=4, categories=["shopping"],
              channels=["applePay", "cardTap"], currency="local", cap=CITI_POOL),
         dict(id="amaze-local", label="In-store through Amaze", rate=4, channels=["applePay", "cardTap"], currency="local",
-             requiresToggle="amaze", excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS, cap=CITI_POOL,
+             requiresToggle="amaze", validUntil="2026-12-03", excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS, cap=CITI_POOL,
              note="Amaze charges 1% on SGD spend (at least S$0.50)."),
         dict(id="amaze-fcy", label="Overseas through Amaze", rate=4, channels=["applePay", "cardTap"], currency="foreign",
-             requiresToggle="amaze", fxFeeOverride=2.0, excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS,
+             requiresToggle="amaze", validUntil="2026-12-03", fxFeeOverride=2.0, excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS,
              cap=CITI_POOL),
     ],
     highlights=["4 mpd on online spend except travel — S$1,000 cap per statement month",
                 "4 mpd on clothes, shoes, bags and department stores in store",
                 "Points last up to 5 years with 11 airline & hotel partners"],
-    warnings=["Airlines, hotels and travel agencies earn 0.4 mpd",
+    warnings=["Instarem Amaze has been suspended since 4 Dec 2026, with no restart date — pay with the Citi card directly",
+              "Airlines, hotels and travel agencies earn 0.4 mpd",
               "Citi Rewards Visa was retired on 15 Oct 2026 — the Mastercard version continues"],
 ))
 
@@ -208,7 +214,8 @@ P.append(dict(
     ],
     highlights=["6 mpd at Shopee, Lazada, TikTok Shop, Taobao and Watsons until 31 Mar 2027 (S$1,000 cap)",
                 "4 mpd on selected shopping (S$1,110 cap)"],
-    warnings=["Everything else earns just 0.4 mpd"],
+    warnings=["Spend at 6 mpd also uses up the S$1,110 cap for 4 mpd",
+              "Everything else earns just 0.4 mpd"],
 ))
 
 YUU = ["cold storage", "cs fresh", "jasons", "giant", "guardian", "7-eleven", "7 eleven", "foodpanda", "gojek",
@@ -450,7 +457,8 @@ P.append(dict(
         dict(id="petrol", label="Petrol", rate=5, categories=["petrol"], currency="local",
              cap=cap("reward", 250, "calendarQuarter", "live-plus")),
     ],
-    highlights=["5% on dining, shopping and entertainment (8% in your first two quarters), 5% on petrol",
+    highlights=["5% on dining, shopping and entertainment, 5% on petrol",
+                "New to HSBC: 8% on dining, shopping and entertainment in your first two quarters, for cards issued by 31 Dec 2026",
                 "Needs S$600 a month; S$250 cap per calendar quarter"],
     warnings=["Miss S$600 in any month and that quarter drops to 0.3%"],
 ))
