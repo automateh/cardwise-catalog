@@ -19,11 +19,12 @@ from datetime import datetime
 #   UPDATED   the day any card's terms last changed.
 #   CHANGES   newest first, one short plain-English line per change. The app shows these under "What's changed".
 SCHEMA_VERSION = 1
-VERSION = "2026.12.18"
-REVISION = 2026121801
-CHECKED = "2026-12-18"
-UPDATED = "2026-12-18"
+VERSION = "2026.12.19"
+REVISION = 2026121901
+CHECKED = "2026-12-19"
+UPDATED = "2026-12-19"
 CHANGES = [
+    {"date": "2026-12-19", "text": "Citi Rewards: Instarem is closing Amaze permanently on 31 Jan 2027, so the Amaze 4 mpd option won't come back."},
     {"date": "2026-12-18", "text": "Citi Rewards: Instarem Amaze has been suspended since 4 Dec 2026 with no restart date, so the Amaze 4 mpd option is switched off for now."},
     {"date": "2026-12-18", "text": "HSBC Live+: the 8% rate for your first two quarters is only for new HSBC cardholders with cards issued by 31 Dec 2026."},
     {"date": "2026-12-18", "text": "OCBC Rewards: noted that spend at 6 mpd also uses up the S$1,110 monthly cap for 4 mpd."},
@@ -67,9 +68,9 @@ P.append(dict(
     rewardType="miles", baseRate=0.4, foreignBaseRate=0.4, fxFeePercent=3.25, colorHex="#1F5FA8",
     annualFee="S$196.20 (first year waived)",
     toggles=[dict(id="amaze", title="I pay through Instarem Amaze",
-                  detail="Suspended by Instarem since 4 Dec 2026, so this adds no bonus for now. Normally Amaze turns in-store and overseas taps into online spend, which earns 4 mpd.")],
-    # Amaze is suspended: validUntil is the last day it worked. If Instarem restores it, remove validUntil from both
-    # amaze rules and undo the toggle detail and the warning below.
+                  detail="Amaze has stopped working and Instarem is closing it for good on 31 Jan 2027, so this adds no bonus.")],
+    # Amaze stopped working in Dec 2026 and Instarem is closing it permanently on 31 Jan 2027. validUntil is the last day it
+    # worked; the amaze rules and toggle stay so saved settings keep working.
     rules=[
         dict(id="online", label="Online & in-app (not travel)", rate=4, channels=["online"], currency="any",
              excludeCategories=["flights", "hotels", "travelBooking"] + NO_BONUS, cap=CITI_POOL,
@@ -86,7 +87,7 @@ P.append(dict(
     highlights=["4 mpd on online spend except travel — S$1,000 cap per statement month",
                 "4 mpd on clothes, shoes, bags and department stores in store",
                 "Points last up to 5 years with 11 airline & hotel partners"],
-    warnings=["Instarem Amaze has been suspended since 4 Dec 2026, with no restart date — pay with the Citi card directly",
+    warnings=["Instarem Amaze no longer works and closes for good on 31 Jan 2027 — pay with the Citi card directly",
               "Airlines, hotels and travel agencies earn 0.4 mpd",
               "Citi Rewards Visa was retired on 15 Oct 2026 — the Mastercard version continues"],
 ))
