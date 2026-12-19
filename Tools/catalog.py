@@ -19,9 +19,9 @@ from datetime import datetime
 #   UPDATED   the day any card's terms last changed.
 #   CHANGES   newest first, one short plain-English line per change. The app shows these under "What's changed".
 SCHEMA_VERSION = 1
-VERSION = "2026.12.19"
-REVISION = 2026121901
-CHECKED = "2026-12-19"
+VERSION = "2026.12.20"
+REVISION = 2026122001
+CHECKED = "2026-12-20"
 UPDATED = "2026-12-19"
 CHANGES = [
     {"date": "2026-12-19", "text": "Citi Rewards: Instarem is closing Amaze permanently on 31 Jan 2027, so the Amaze 4 mpd option won't come back."},
