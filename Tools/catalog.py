@@ -19,11 +19,13 @@ from datetime import datetime
 #   UPDATED   the day any card's terms last changed.
 #   CHANGES   newest first, one short plain-English line per change. The app shows these under "What's changed".
 SCHEMA_VERSION = 1
-VERSION = "2026.12.31"
-REVISION = 2026123101
-CHECKED = "2026-12-31"
-UPDATED = "2026-12-19"
+VERSION = "2027.01.01"
+REVISION = 2027010101
+CHECKED = "2027-01-01"
+UPDATED = "2027-01-01"
 CHANGES = [
+    {"date": "2027-01-01", "text": "Trust Freedom (Stockback mode): the 3% promo has ended. Now 2% on local spend and 0.5% overseas, S$500 cap per quarter."},
+    {"date": "2027-01-01", "text": "HSBC Live+: the extra 3% for new HSBC cardholders ended with cards issued by 31 Dec 2026. New cards earn 5%."},
     {"date": "2026-12-19", "text": "Citi Rewards: Instarem is closing Amaze permanently on 31 Jan 2027, so the Amaze 4 mpd option won't come back."},
     {"date": "2026-12-18", "text": "Citi Rewards: Instarem Amaze has been suspended since 4 Dec 2026 with no restart date, so the Amaze 4 mpd option is switched off for now."},
     {"date": "2026-12-18", "text": "HSBC Live+: the 8% rate for your first two quarters is only for new HSBC cardholders with cards issued by 31 Dec 2026."},
@@ -459,7 +461,7 @@ P.append(dict(
              cap=cap("reward", 250, "calendarQuarter", "live-plus")),
     ],
     highlights=["5% on dining, shopping and entertainment, 5% on petrol",
-                "New to HSBC: 8% on dining, shopping and entertainment in your first two quarters, for cards issued by 31 Dec 2026",
+                "Cards issued to new HSBC customers by 31 Dec 2026 get 8% for their first two quarters; the offer is closed to new applicants",
                 "Needs S$600 a month; S$250 cap per calendar quarter"],
     warnings=["Miss S$600 in any month and that quarter drops to 0.3%"],
 ))
@@ -581,7 +583,7 @@ P.append(dict(
     annualFee="No annual fee",
     rules=[dict(id="promo", label="3% Stockback, local & overseas (promo)", rate=3, currency="any", validUntil="2026-12-31",
                 excludeCategories=["walletTopUp"], cap=cap("reward", 500, "calendarQuarter", "trust-stockback"))],
-    highlights=["3% on local and overseas spend until 31 Dec 2026 (S$500 cap per quarter), then 2% local / 0.5% overseas",
+    highlights=["2% on local spend and 0.5% overseas (S$500 cap per quarter)",
                 "No FX fee"],
     warnings=["Paid as fractional US shares, not cash — values can go down"],
 ))

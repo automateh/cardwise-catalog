@@ -1,12 +1,20 @@
 {
   "schemaVersion": 1,
-  "version": "2026.12.31",
-  "revision": 2026123101,
-  "updated": "2026-12-19",
-  "checked": "2026-12-31",
+  "version": "2027.01.01",
+  "revision": 2027010101,
+  "updated": "2027-01-01",
+  "checked": "2027-01-01",
   "currency": "SGD",
   "note": "Estimates from public sources (MileLion, MainlyMiles, SingSaver, MoneySmart, YouTrip, issuer pages). Banks change terms often — always check the bank's T&Cs.",
   "changes": [
+    {
+      "date": "2027-01-01",
+      "text": "Trust Freedom (Stockback mode): the 3% promo has ended. Now 2% on local spend and 0.5% overseas, S$500 cap per quarter."
+    },
+    {
+      "date": "2027-01-01",
+      "text": "HSBC Live+: the extra 3% for new HSBC cardholders ended with cards issued by 31 Dec 2026. New cards earn 5%."
+    },
     {
       "date": "2026-12-19",
       "text": "Citi Rewards: Instarem is closing Amaze permanently on 31 Jan 2027, so the Amaze 4 mpd option won't come back."
@@ -1765,7 +1773,7 @@
       ],
       "highlights": [
         "5% on dining, shopping and entertainment, 5% on petrol",
-        "New to HSBC: 8% on dining, shopping and entertainment in your first two quarters, for cards issued by 31 Dec 2026",
+        "Cards issued to new HSBC customers by 31 Dec 2026 get 8% for their first two quarters; the offer is closed to new applicants",
         "Needs S$600 a month; S$250 cap per calendar quarter"
       ],
       "warnings": [
@@ -2184,7 +2192,7 @@
         }
       ],
       "highlights": [
-        "3% on local and overseas spend until 31 Dec 2026 (S$500 cap per quarter), then 2% local / 0.5% overseas",
+        "2% on local spend and 0.5% overseas (S$500 cap per quarter)",
         "No FX fee"
       ],
       "warnings": [
