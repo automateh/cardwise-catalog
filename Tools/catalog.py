@@ -19,9 +19,9 @@ from datetime import datetime
 #   UPDATED   the day any card's terms last changed.
 #   CHANGES   newest first, one short plain-English line per change. The app shows these under "What's changed".
 SCHEMA_VERSION = 1
-VERSION = "2027.01.01"
-REVISION = 2027010101
-CHECKED = "2027-01-01"
+VERSION = "2027.01.02"
+REVISION = 2027010201
+CHECKED = "2027-01-02"
 UPDATED = "2027-01-01"
 CHANGES = [
     {"date": "2027-01-01", "text": "Trust Freedom (Stockback mode): the 3% promo has ended. Now 2% on local spend and 0.5% overseas, S$500 cap per quarter."},
